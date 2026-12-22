@@ -21,26 +21,6 @@
       "accent": "#5d5af2"
     },
     {
-      "id": "fanoos-magazine",
-      "title": "Fanoos Magazine",
-      "kicker": "Editorial & visual direction",
-      "summary": "A cohesive editorial system spanning cover design, layout, typography, and team-wide visual direction.",
-      "cover": "",
-      "link": "",
-      "publishedAt": "2025-01-01T12:00:00.000Z",
-      "tags": [
-        "Art direction",
-        "Editorial",
-        "Typography"
-      ],
-      "role": "Graphic Design Team Lead",
-      "timeline": "2024 — 2025",
-      "challenge": "Give a student magazine a consistent visual voice while coordinating multiple contributors and issue-level design needs.",
-      "approach": "Led the graphic design team, shaped the editorial layout and covers, set typography direction, and reviewed visual work across",
-      "outcome": "Created a repeatable visual direction for the publication and a clearer standard for collaborative design production.",
-      "accent": "#f27e31"
-    },
-    {
       "id": "daneshyaad",
       "title": "Daneshyaad",
       "kicker": "Interface implementation",
