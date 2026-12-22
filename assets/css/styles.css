@@ -309,3 +309,6 @@ h1 em, h2 em { color: inherit; font-family: inherit; font-style: normal; font-we
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; filter: none; transform: none; }
 }
+
+.project-card__actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+button.project-card__link { background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }

@@ -2,12 +2,11 @@
   "entries": [
     {
       "id": "rabinhood-fintech",
-      "kind": "case-study",
       "title": "Rabinhood Fintech Platform",
       "kicker": "Fintech product design",
       "summary": "Simplifying complex financial interactions through clearer flows, a scalable UI system, and close design-to-engineering collaboration.",
       "cover": "",
-      "link": "https://example.com/",
+      "link": "",
       "publishedAt": "2026-12-11T12:00:00.000Z",
       "tags": [
         "Product design",
@@ -23,12 +22,11 @@
     },
     {
       "id": "fanoos-magazine",
-      "kind": "case-study",
       "title": "Fanoos Magazine",
       "kicker": "Editorial & visual direction",
       "summary": "A cohesive editorial system spanning cover design, layout, typography, and team-wide visual direction.",
       "cover": "",
-      "link": "https://example.com/",
+      "link": "",
       "publishedAt": "2025-01-01T12:00:00.000Z",
       "tags": [
         "Art direction",
@@ -44,7 +42,6 @@
     },
     {
       "id": "daneshyaad",
-      "kind": "work",
       "title": "Daneshyaad",
       "kicker": "Interface implementation",
       "summary": "Responsive interface work for a comprehensive e-learning platform, drawing on a strong design-to-code foundation.",
@@ -65,7 +62,6 @@
     },
     {
       "id": "sabzinoo",
-      "kind": "work",
       "title": "Sabzinoo",
       "kicker": "Web interface",
       "summary": "A responsive web experience from Medisa’s earlier front-end and UI implementation practice.",

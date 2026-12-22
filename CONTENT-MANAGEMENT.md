@@ -1,15 +1,15 @@
 # Portfolio content management
 
-The public portfolio reads its work and case studies from `content/portfolio.json`. The owner-facing studio at `/admin/` updates that file and uploads cover images to `assets/uploads/` through GitHub's repository-contents API.
+The public portfolio reads its projects from `content/portfolio.json`. The owner-facing studio at `/admin/` updates that file and uploads cover images to `assets/uploads/` through GitHub's repository-contents API.
 
 ## First-time setup
 
-1. Publish this repository to GitHub Pages from the `master` branch.
-2. Open `https://imedisa.github.io/MyPortfolio/admin/`.
+1. Publish this repository to GitHub Pages from the `main` branch.
+2. Open `https://imedisa.github.io/admin/`.
 3. Use the **Create limited token** link in the studio.
 4. Configure the fine-grained token as follows:
    - Resource owner: `imedisa`
-   - Repository access: **Only select repositories** → `MyPortfolio`
+   - Repository access: **Only select repositories** → `imedisa.github.io`
    - Repository permissions: **Contents → Read and write**
    - Expiration: use a short expiration period and renew when needed
 5. Paste the token into the studio and select **Connect to GitHub**.
@@ -18,10 +18,9 @@ The token is stored only in `sessionStorage` for the current browser tab. It is 
 
 ## Publishing content
 
-- **Selected work** creates a compact portfolio card with cover, link, tags, and publish time.
-- **Case study** creates an expandable story with challenge, approach, outcome, role, and timeline. Clicking anywhere on its card opens the internal story. The separate external link opens the URL entered in the studio; if that field is empty, the external button is hidden.
+- Every project uses the same card and editor. Enter any external project URL (Figma, Framer, website or case study). Optional challenge, approach and outcome fields enable an internal case-study view.
 - Uploaded images must be PNG, JPG, WEBP, or GIF and no larger than 5 MB.
-- Each publish creates a Git commit on `master`. GitHub Pages normally reflects the update shortly afterward.
+- Each publish creates a Git commit on `main`. GitHub Pages normally reflects the update shortly afterward.
 - Removing an entry updates the content file but intentionally keeps its uploaded cover image to avoid accidental data loss.
 
 ## Contact form activation
@@ -34,4 +33,4 @@ The form includes a honeypot field and does not expose a server credential in th
 
 ## Manual editing fallback
 
-If the studio cannot be used, edit `content/portfolio.json` directly and place any cover files in `assets/uploads/`. Keep `kind` as either `work` or `case-study`, use ISO timestamps for `publishedAt`, and keep every `id` unique.
+If the studio cannot be used, edit `content/portfolio.json` directly and place any cover files in `assets/uploads/`. Use ISO timestamps for `publishedAt`, and keep every `id` unique.

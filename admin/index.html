@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
@@ -43,13 +43,13 @@
 
       <section class="workspace" aria-labelledby="editor-title">
         <aside class="entry-panel">
-          <div class="entry-panel__heading"><div><p class="step">CONTENT</p><h2>Published entries</h2></div><button class="icon-button" id="new-entry" type="button" title="Create new entry" aria-label="Create new entry">+</button></div>
+          <div class="entry-panel__heading"><div><p class="step">CONTENT</p><h2>Published projects</h2></div><button class="icon-button" id="new-entry" type="button" title="Create new project" aria-label="Create new project">+</button></div>
           <div class="entry-list" id="entry-list"><p class="empty-state">Loading portfolio contentâ€¦</p></div>
         </aside>
 
         <form class="editor" id="entry-form">
           <div class="editor__heading">
-            <div><p class="step">STEP 02</p><h2 id="editor-title">Add portfolio entry</h2></div>
+            <div><p class="step">STEP 02</p><h2 id="editor-title">Add project</h2></div>
             <span class="draft-label" id="draft-label">NEW DRAFT</span>
           </div>
 
@@ -57,7 +57,6 @@
           <input id="current-cover" type="hidden">
 
           <div class="form-grid form-grid--two">
-            <label class="field"><span>Content type *</span><select id="entry-kind" required><option value="work">Selected work</option><option value="case-study">Case study</option></select></label>
             <label class="field"><span>Publish date & time *</span><input id="published-at" type="datetime-local" required></label>
           </div>
 
@@ -65,7 +64,7 @@
 
           <div class="form-grid form-grid--two">
             <label class="field"><span>Category / kicker *</span><input id="entry-kicker" type="text" placeholder="Fintech product design" required maxlength="80"></label>
-            <label class="field"><span>External project / case-study link</span><input id="entry-link" type="url" placeholder="https://â€¦"><small>The card opens the internal case study; this link opens the external page.</small></label>
+            <label class="field"><span>Project link</span><input id="entry-link" type="url" placeholder="https://â€¦"><small>Any Figma, Framer, website or external case-study URL.</small></label>
           </div>
 
           <label class="field"><span>Short summary *</span><textarea id="entry-summary" rows="3" placeholder="One clear paragraph about the projectâ€¦" required maxlength="360"></textarea><small><span id="summary-count">0</span>/360</small></label>
@@ -80,8 +79,8 @@
             <label class="field"><span>Accent color</span><input id="entry-accent" type="color" value="#5d5af2"></label>
           </div>
 
-          <div class="case-fields" id="case-fields" hidden>
-            <div class="case-fields__heading"><p class="step">CASE STUDY DETAILS</p><p>These fields appear in the expanded case-study view.</p></div>
+          <div class="case-fields" id="case-fields">
+            <div class="case-fields__heading"><p class="step">OPTIONAL PROJECT DETAILS</p><p>Add a case study to this project if you wish.</p></div>
             <div class="form-grid form-grid--two">
               <label class="field"><span>Your role</span><input id="entry-role" type="text" placeholder="Sole Product Designer"></label>
               <label class="field"><span>Project timeline</span><input id="entry-timeline" type="text" placeholder="2025 â€” Present"></label>
@@ -107,9 +106,9 @@
     </main>
 
     <dialog class="confirm-dialog" id="delete-dialog">
-      <h2>Remove this entry?</h2>
+      <h2>Remove this project?</h2>
       <p>The portfolio entry will be removed on the next publish. Its uploaded cover file will be kept in the repository to avoid accidental data loss.</p>
-      <div><button class="button button--quiet" id="cancel-delete" type="button">Cancel</button><button class="button button--danger" id="confirm-delete" type="button">Remove entry</button></div>
+      <div><button class="button button--quiet" id="cancel-delete" type="button">Cancel</button><button class="button button--danger" id="confirm-delete" type="button">Remove project</button></div>
     </dialog>
 
     <script src="admin.js" defer></script>

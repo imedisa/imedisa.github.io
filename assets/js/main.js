@@ -1,60 +1,84 @@
 const fallbackPortfolio = {
-  entries: [
+  "entries": [
     {
-      id: "rabinhood-fintech",
-      kind: "case-study",
-      title: "Rabinhood Fintech Platform",
-      kicker: "Fintech product design",
-      summary: "Simplifying complex financial interactions through clearer flows, a scalable UI system, and close design-to-engineering collaboration.",
-      link: "https://example.com/",
-      publishedAt: "2026-12-11T12:00:00.000Z",
-      tags: ["Product design", "Design system", "Prototyping"],
-      role: "Sole Product Designer",
-      timeline: "2025 — Present",
-      challenge: "Create a coherent and trustworthy product experience across complex financial interactions while supporting a growing fintech platform.",
-      approach: "Owned the flow from early structure to interactive prototype and interface implementation. Customized the component library, clarified hierarchy, and used color intentionally to support user confidence.",
-      outcome: "Established a more scalable interface foundation and a clearer design-to-engineering workflow. Detailed screens and project outcomes can be added here as the case study is published.",
-      accent: "#5d5af2"
+      "id": "rabinhood-fintech",
+      "title": "Rabinhood Fintech Platform",
+      "kicker": "Fintech product design",
+      "summary": "Simplifying complex financial interactions through clearer flows, a scalable UI system, and close design-to-engineering collaboration.",
+      "cover": "",
+      "link": "",
+      "publishedAt": "2026-12-11T12:00:00.000Z",
+      "tags": [
+        "Product design",
+        "Design system",
+        "Prototyping"
+      ],
+      "role": "Sole Product Designer",
+      "timeline": "2025 — Present",
+      "challenge": "Create a coherent and trustworthy product experience across complex financial interactions while supporting a growing fintech platform.",
+      "approach": "Owned the flow from early structure to interactive prototype and interface implementation. Customized the component library, clarified hierarchy, and used color intentionally to support user confidence.",
+      "outcome": "Established a more scalable interface foundation and a clearer design-to-engineering workflow. Detailed screens and project outcomes can be added here as the case study is published.",
+      "accent": "#5d5af2"
     },
     {
-      id: "fanoos-magazine",
-      kind: "case-study",
-      title: "Fanoos Magazine",
-      kicker: "Editorial & visual direction",
-      summary: "A cohesive editorial system spanning cover design, layout, typography, and team-wide visual direction.",
-      link: "https://example.com/",
-      publishedAt: "2025-01-01T12:00:00.000Z",
-      tags: ["Art direction", "Editorial", "Typography"],
-      role: "Graphic Design Team Lead",
-      timeline: "2024 — 2025",
-      challenge: "Give a student magazine a consistent visual voice while coordinating multiple contributors and issue-level design needs.",
-      approach: "Led the graphic design team, shaped the editorial layout and covers, set typography direction, and reviewed visual work across issues.",
-      outcome: "Created a repeatable visual direction for the publication and a clearer standard for collaborative design production.",
-      accent: "#ff6a4d"
+      "id": "fanoos-magazine",
+      "title": "Fanoos Magazine",
+      "kicker": "Editorial & visual direction",
+      "summary": "A cohesive editorial system spanning cover design, layout, typography, and team-wide visual direction.",
+      "cover": "",
+      "link": "",
+      "publishedAt": "2025-01-01T12:00:00.000Z",
+      "tags": [
+        "Art direction",
+        "Editorial",
+        "Typography"
+      ],
+      "role": "Graphic Design Team Lead",
+      "timeline": "2024 — 2025",
+      "challenge": "Give a student magazine a consistent visual voice while coordinating multiple contributors and issue-level design needs.",
+      "approach": "Led the graphic design team, shaped the editorial layout and covers, set typography direction, and reviewed visual work across issues.",
+      "outcome": "Created a repeatable visual direction for the publication and a clearer standard for collaborative design production.",
+      "accent": "#ff6a4d"
     },
     {
-      id: "daneshyaad",
-      kind: "work",
-      title: "Daneshyaad",
-      kicker: "Interface implementation",
-      summary: "Responsive interface work for a comprehensive e-learning platform, drawing on a strong design-to-code foundation.",
-      cover: "assets/img/daneshyaad-cover.webp",
-      link: "https://daneshyaad.com/",
-      publishedAt: "2024-07-01T12:00:00.000Z",
-      tags: ["UI implementation", "Responsive", "Web"],
-      accent: "#5268e8"
+      "id": "daneshyaad",
+      "title": "Daneshyaad",
+      "kicker": "Interface implementation",
+      "summary": "Responsive interface work for a comprehensive e-learning platform, drawing on a strong design-to-code foundation.",
+      "cover": "assets/img/daneshyaad-cover.webp",
+      "link": "https://daneshyaad.com/",
+      "publishedAt": "2024-07-01T12:00:00.000Z",
+      "tags": [
+        "UI implementation",
+        "Responsive",
+        "Web"
+      ],
+      "role": "Front-end & UI Implementation",
+      "timeline": "2024",
+      "challenge": "",
+      "approach": "",
+      "outcome": "",
+      "accent": "#5268e8"
     },
     {
-      id: "sabzinoo",
-      kind: "work",
-      title: "Sabzinoo",
-      kicker: "Web interface",
-      summary: "A responsive web experience from Medisa’s earlier front-end and UI implementation practice.",
-      cover: "assets/img/sabzinoo-cover.webp",
-      link: "https://imedisa.github.io/sabzino/",
-      publishedAt: "2023-08-01T12:00:00.000Z",
-      tags: ["UI design", "Front-end", "Web"],
-      accent: "#8f5de7"
+      "id": "sabzinoo",
+      "title": "Sabzinoo",
+      "kicker": "Web interface",
+      "summary": "A responsive web experience from Medisa’s earlier front-end and UI implementation practice.",
+      "cover": "assets/img/sabzinoo-cover.webp",
+      "link": "https://imedisa.github.io/sabzino/",
+      "publishedAt": "2023-08-01T12:00:00.000Z",
+      "tags": [
+        "UI design",
+        "Front-end",
+        "Web"
+      ],
+      "role": "Front-end & UI Implementation",
+      "timeline": "2023",
+      "challenge": "",
+      "approach": "",
+      "outcome": "",
+      "accent": "#8f5de7"
     }
   ]
 };
@@ -117,6 +141,10 @@ function addCover(container, entry, fallbackClass = "project-card__fallback") {
   }
 }
 
+function hasDetails(entry) {
+  return [entry.challenge, entry.approach, entry.outcome].some(value => String(value || "").trim());
+}
+
 function renderWork(entries) {
   const grid = $("#work-grid");
   grid.replaceChildren();
@@ -141,6 +169,7 @@ function renderWork(entries) {
     content.append(meta, makeElement("h3", "", entry.title), makeElement("p", "", entry.summary || ""));
     addTags(content, entry.tags);
 
+    const actions = makeElement("div", "project-card__actions");
     const link = safeUrl(entry.link);
     if (link) {
       const anchor = makeElement("a", "project-card__link", "View project ");
@@ -150,65 +179,17 @@ function renderWork(entries) {
       const icon = makeElement("i", "bx bx-link-external");
       icon.setAttribute("aria-hidden", "true");
       anchor.append(icon);
-      content.append(anchor);
+      actions.append(anchor);
     }
+    if (hasDetails(entry)) {
+      const details = makeElement("button", "project-card__link", "Read case study");
+      details.type = "button";
+      details.addEventListener("click", () => openCaseStudy(entry));
+      actions.append(details);
+    }
+    content.append(actions);
     article.append(media, content);
     grid.append(article);
-  });
-}
-
-function renderCaseStudies(entries) {
-  const grid = $("#case-grid");
-  grid.replaceChildren();
-  if (!entries.length) {
-    grid.append(makeElement("p", "content-loading", "The first case study is being prepared."));
-    return;
-  }
-
-  entries.forEach((entry) => {
-    const card = makeElement("article", "case-card reveal");
-    card.dataset.entryId = entry.id;
-    card.id = `case-${entry.id}`;
-
-    const openButton = makeElement("button", "case-card__open");
-    openButton.type = "button";
-    openButton.setAttribute("aria-label", `Open case study: ${entry.title}`);
-    openButton.addEventListener("click", () => openCaseStudy(entry));
-
-    const cover = makeElement("div", "case-card__cover");
-    cover.style.setProperty("--project-color", entry.accent || "#5d5af2");
-    if (entry.cover) {
-      const image = new Image();
-      image.src = entry.cover;
-      image.alt = "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      cover.append(image);
-    }
-
-    const top = makeElement("div", "case-card__top");
-    const caseIcon = makeElement("span", "case-card__arrow");
-    const caseIconGlyph = makeElement("i", "bx bx-book-open");
-    caseIconGlyph.setAttribute("aria-hidden", "true");
-    caseIcon.append(caseIconGlyph);
-    top.append(makeElement("span", "case-card__type", entry.kicker || "Case study"), caseIcon);
-    const body = makeElement("div", "case-card__body");
-    body.append(makeElement("h3", "", entry.title), makeElement("p", "", entry.summary || ""));
-    addTags(body, entry.tags);
-    const projectUrl = safeUrl(entry.link);
-    if (projectUrl) {
-      const externalLink = makeElement("a", "case-card__external", "View project");
-      externalLink.href = projectUrl;
-      externalLink.target = "_blank";
-      externalLink.rel = "noreferrer";
-      externalLink.setAttribute("aria-label", `Open external project: ${entry.title}`);
-      const externalIcon = makeElement("i", "bx bx-link-external");
-      externalIcon.setAttribute("aria-hidden", "true");
-      externalLink.append(externalIcon);
-      body.append(externalLink);
-    }
-    card.append(openButton, cover, top, body);
-    grid.append(card);
   });
 }
 
@@ -243,7 +224,7 @@ function openCaseStudy(entry, updateHash = true) {
 function openCaseStudyFromHash() {
   if (!window.location.hash.startsWith("#case-")) return;
   const entryId = decodeURIComponent(window.location.hash.slice(6));
-  const entry = state.entries.find((item) => item.id === entryId && item.kind === "case-study");
+  const entry = state.entries.find((item) => item.id === entryId && hasDetails(item));
   if (entry) openCaseStudy(entry, false);
 }
 
@@ -260,9 +241,9 @@ async function loadPortfolio() {
   }
 
   const sorted = [...state.entries].sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
-  renderWork(sorted.filter((entry) => entry.kind === "work"));
-  renderCaseStudies(sorted.filter((entry) => entry.kind === "case-study"));
+  renderWork(sorted);
   observeRevealElements();
+  if (location.hash === "#case-studies") { history.replaceState(null, "", "#work"); $("#work").scrollIntoView(); }
   openCaseStudyFromHash();
 }
 
@@ -346,7 +327,7 @@ function setupDialog() {
     if (outside) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    if (window.location.hash.startsWith("#case-")) history.replaceState(null, "", "#case-studies");
+    if (window.location.hash.startsWith("#case-")) history.replaceState(null, "", "#work");
   });
   window.addEventListener("hashchange", openCaseStudyFromHash);
 }

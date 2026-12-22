@@ -1,4 +1,4 @@
-﻿const REPOSITORY = {
+const REPOSITORY = {
   owner: "imedisa",
   name: "imedisa.github.io",
   branch: "main",
@@ -121,7 +121,7 @@ async function loadLocalContent() {
     const response = await fetch(`../content/portfolio.json?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error("Portfolio content is unavailable.");
     const data = await response.json();
-    state.entries = Array.isArray(data.entries) ? data.entries : [];
+    state.entries = Array.isArray(data.entries) ? data.entries.map(({ kind, ...project }) => project) : [];
     renderEntryList();
   } catch (error) {
     setStatus(publishStatus, error.message, "error");
@@ -131,7 +131,7 @@ async function loadLocalContent() {
 async function loadGithubContent() {
   const file = await githubRequest(`repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${REPOSITORY.contentPath}?ref=${REPOSITORY.branch}`);
   const data = JSON.parse(decodeGithubText(file.content));
-  state.entries = Array.isArray(data.entries) ? data.entries : [];
+  state.entries = Array.isArray(data.entries) ? data.entries.map(({ kind, ...project }) => project) : [];
   renderEntryList();
   return { file, data };
 }
@@ -203,7 +203,7 @@ function createEntryListItem(entry) {
   const title = document.createElement("strong");
   title.textContent = entry.title || "Untitled";
   const meta = document.createElement("span");
-  meta.textContent = `${entry.kind === "case-study" ? "Case study" : "Work"} Â· ${formatEntryDate(entry.publishedAt)}`;
+  meta.textContent = `${formatEntryDate(entry.publishedAt)}`;
   copy.append(title, meta);
   edit.append(cover, copy, document.createTextNode("â†—"));
 
@@ -251,15 +251,11 @@ function updateCoverPreview(source = "") {
   preview.append(image);
 }
 
-function toggleCaseFields() {
-  $("#case-fields").hidden = $("#entry-kind").value !== "case-study";
-}
 
 function populateForm(entry) {
   state.editingId = entry.id;
   $("#entry-id").value = entry.id || "";
   $("#current-cover").value = entry.cover || "";
-  $("#entry-kind").value = entry.kind || "work";
   $("#published-at").value = localDateTimeValue(new Date(entry.publishedAt || Date.now()));
   $("#entry-title").value = entry.title || "";
   $("#entry-kicker").value = entry.kicker || "";
@@ -274,9 +270,8 @@ function populateForm(entry) {
   $("#entry-outcome").value = entry.outcome || "";
   $("#entry-cover").value = "";
   $("#summary-count").textContent = String((entry.summary || "").length);
-  $("#editor-title").textContent = "Edit portfolio entry";
+  $("#editor-title").textContent = "Edit project";
   $("#draft-label").textContent = "EDITING";
-  toggleCaseFields();
   updateCoverPreview(entry.cover ? `../${entry.cover}` : "");
   renderEntryList();
   form.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -290,12 +285,11 @@ function resetForm() {
   $("#published-at").value = localDateTimeValue();
   $("#entry-accent").value = "#5d5af2";
   $("#summary-count").textContent = "0";
-  $("#editor-title").textContent = "Add portfolio entry";
+  $("#editor-title").textContent = "Add project";
   $("#draft-label").textContent = "NEW DRAFT";
   if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
   state.previewUrl = "";
   updateCoverPreview();
-  toggleCaseFields();
   renderEntryList();
 }
 
@@ -305,7 +299,6 @@ function readFormEntry() {
   const dateValue = $("#published-at").value;
   return {
     id,
-    kind: $("#entry-kind").value,
     title,
     kicker: $("#entry-kicker").value.trim(),
     summary: $("#entry-summary").value.trim(),
@@ -435,7 +428,6 @@ function setupEvents() {
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("#reset-button").addEventListener("click", resetForm);
-  $("#entry-kind").addEventListener("change", toggleCaseFields);
   $("#entry-summary").addEventListener("input", (event) => { $("#summary-count").textContent = String(event.target.value.length); });
   $("#entry-cover").addEventListener("change", (event) => {
     const file = event.target.files[0];
