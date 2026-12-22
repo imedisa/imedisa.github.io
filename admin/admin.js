@@ -50,6 +50,8 @@ async function githubRequest(path, options = {}) {
   if (!token) throw new Error("Enter a GitHub token first.");
 
   const response = await fetch(apiUrl(path), {
+    cache: "no-store",
+    cache: "no-store",
     ...options,
     headers: {
       Accept: "application/vnd.github+json",
@@ -143,8 +145,8 @@ async function connect() {
   }
 
   setBusy(true);
-  connectButton.textContent = "Connectingâ€¦";
-  setStatus(connectionStatus, "Checking repository accessâ€¦");
+  connectButton.textContent = "ConnectingÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦";
+  setStatus(connectionStatus, "Checking repository accessÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦");
   try {
     const repository = await githubRequest(`repos/${REPOSITORY.owner}/${REPOSITORY.name}`);
     await loadGithubContent();
@@ -205,14 +207,14 @@ function createEntryListItem(entry) {
   const meta = document.createElement("span");
   meta.textContent = `${formatEntryDate(entry.publishedAt)}`;
   copy.append(title, meta);
-  edit.append(cover, copy, document.createTextNode("â†—"));
+  edit.append(cover, copy, document.createTextNode("ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â€"));
 
   const remove = document.createElement("button");
   remove.type = "button";
   remove.className = "entry-delete";
   remove.setAttribute("aria-label", `Remove ${entry.title}`);
   remove.title = "Remove entry";
-  remove.textContent = "Ã—";
+  remove.textContent = "ÃƒÆ’Ã¢â‚¬â€";
   remove.addEventListener("click", () => askToDelete(entry.id));
 
   row.append(edit, remove);
@@ -362,12 +364,12 @@ async function publishEntry(event) {
   }
   if (!form.reportValidity()) return;
 
-  setBusy(true, "Preparing portfolio updateâ€¦");
+  setBusy(true, "Preparing portfolio updateÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦");
   try {
     const entry = readFormEntry();
     const coverFile = $("#entry-cover").files[0];
     if (coverFile) {
-      setStatus(publishStatus, "Uploading cover image to GitHubâ€¦");
+      setStatus(publishStatus, "Uploading cover image to GitHubÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦");
       entry.cover = await uploadCover(coverFile, entry.title);
     }
 
@@ -376,7 +378,7 @@ async function publishEntry(event) {
     if (index >= 0) nextEntries[index] = entry;
     else nextEntries.push(entry);
 
-    setStatus(publishStatus, "Publishing portfolio contentâ€¦");
+    setStatus(publishStatus, "Publishing portfolio contentÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦");
     await savePortfolio(nextEntries, `${index >= 0 ? "content: update" : "content: add"} ${entry.title}`);
     state.entries = nextEntries;
     state.editingId = entry.id;
@@ -404,7 +406,7 @@ async function deleteEntry() {
   const entry = state.entries.find((item) => item.id === state.pendingDeleteId);
   if (!entry) return deleteDialog.close();
   deleteDialog.close();
-  setBusy(true, `Removing ${entry.title}â€¦`);
+  setBusy(true, `Removing ${entry.title}ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦`);
   try {
     const nextEntries = state.entries.filter((item) => item.id !== entry.id);
     await savePortfolio(nextEntries, `content: remove ${entry.title}`);
