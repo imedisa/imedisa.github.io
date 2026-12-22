@@ -133,6 +133,7 @@ async function loadLocalContent() {
 async function loadGithubContent() {
   const file = await githubRequest(`repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${REPOSITORY.contentPath}?ref=${REPOSITORY.branch}`);
   const data = JSON.parse(decodeGithubText(file.content));
+  state.contentSha = file.sha;
   state.entries = Array.isArray(data.entries) ? data.entries.map(({ kind, ...project }) => project) : [];
   renderEntryList();
   return { file, data };
@@ -342,20 +343,28 @@ async function uploadCover(file, title) {
 }
 
 async function savePortfolio(entries, message) {
-  const current = await githubRequest(`repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${REPOSITORY.contentPath}?ref=${REPOSITORY.branch}`);
-  const content = `${JSON.stringify({ entries }, null, 2)}\n`;
-  await githubRequest(`repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${REPOSITORY.contentPath}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message,
-      content: textToBase64(content),
-      sha: current.sha,
-      branch: REPOSITORY.branch
-    })
-  });
-}
+  if (!state.contentSha) {
+    throw new Error("Reconnect to GitHub first.");
+  }
 
+  const content = `${JSON.stringify({ entries }, null, 2)}\n`;
+
+  const result = await githubRequest(
+    `repos/${REPOSITORY.owner}/${REPOSITORY.name}/contents/${REPOSITORY.contentPath}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message,
+        content: textToBase64(content),
+        sha: state.contentSha,
+        branch: REPOSITORY.branch
+      })
+    }
+  );
+
+  state.contentSha = result.content.sha;
+}
 async function publishEntry(event) {
   event.preventDefault();
   if (!state.connected) {
