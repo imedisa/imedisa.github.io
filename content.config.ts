@@ -19,6 +19,7 @@ export default defineContentConfig({
         approach: z.string().default(''),
         outcome: z.string().default(''),
         accent: z.string().default('#5d5af2'),
+        order: z.number().default(0),
       }),
     }),
     jobs: defineCollection({

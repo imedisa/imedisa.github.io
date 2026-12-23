@@ -22,6 +22,7 @@ export interface ProjectEntry {
   approach?: string
   outcome?: string
   accent?: string
+  order?: number
 }
 
 export function normalizeAsset(value?: string): string {

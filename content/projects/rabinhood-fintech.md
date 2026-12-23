@@ -15,4 +15,5 @@ challenge: Create a coherent and trustworthy product experience across complex f
 approach: Owned the flow from early structure to interactive prototype and interface implementation. Customized the component library, clarified hierarchy, and used color intentionally to support user confidence.
 outcome: Established a more scalable interface foundation and a clearer design-to-engineering workflow. Detailed screens and project outcomes can be added here as the case study is published.
 accent: "#5d5af2"
+order: 1
 ---

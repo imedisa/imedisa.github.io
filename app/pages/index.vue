@@ -30,10 +30,15 @@ const projects = computed<ProjectEntry[]>(() => {
       approach: item.approach || '',
       outcome: item.outcome || '',
       accent: item.accent || '#5d5af2',
+      order: Number(item.order) || 0,
     }
   })
 
-  return entries.sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime())
+  return entries.sort((a, b) => {
+    const orderDiff = (a.order || 0) - (b.order || 0)
+    if (orderDiff !== 0) return orderDiff
+    return new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime()
+  })
 })
 
 const caseProjects = computed(() => projects.value.filter(hasDetails))

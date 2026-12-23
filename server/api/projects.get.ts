@@ -16,5 +16,6 @@ export default defineEventHandler(async (event) => {
     approach: item.approach || '',
     outcome: item.outcome || '',
     accent: item.accent || '#5d5af2',
+    order: Number(item.order) || 0,
   }))
 })
