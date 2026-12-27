@@ -23,7 +23,7 @@ const year = new Date().getFullYear()
     </ul>
     <div class="shell site-footer__bottom">
       <span>© {{ year }} Medisa Hamzeh</span>
-      <span>Designed with intent</span>
+      
     </div>
   </footer>
 </template>

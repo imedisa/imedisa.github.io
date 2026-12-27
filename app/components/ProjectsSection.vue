@@ -67,7 +67,7 @@ function coverUrl(entry: ProjectEntry) {
               target="_blank"
               rel="noreferrer"
             >
-              View project <AppIcon name="link-external" />
+              {{ isPdfLink(entry.link) ? 'View case study PDF' : 'View project' }} <AppIcon name="link-external" />
             </a>
             <button
               v-if="hasDetails(entry)"

@@ -42,6 +42,11 @@ export function safeUrl(value?: string): string {
   }
 }
 
+export function isPdfLink(value?: string): boolean {
+  const url = safeUrl(value)
+  return /\.pdf([?#].*)?$/i.test(url)
+}
+
 export function formatDate(value?: string): string {
   const date = new Date(value || '')
   if (Number.isNaN(date.getTime())) return 'Undated'

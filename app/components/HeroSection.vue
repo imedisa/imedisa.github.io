@@ -15,7 +15,7 @@ const socialLinks = [
       <p class="hero__lede">I’m Medisa, a product designer with hands-on fintech experience and a 3+ year front-end foundation. I design scalable interfaces and bridge the gap from user flow to implementation.</p>
       <div class="hero__actions">
         <a class="button button--primary" href="#work">Explore projects <AppIcon name="book-open" /></a>
-        <a class="button button--text" href="/assets/pdf/Medisa_Hamzeh_Resume.pdf" download>Download résumé <AppIcon name="download" /></a>
+        <a class="button button--text" href="/assets/pdf/Medisa_Hamzeh_Resume-public.pdf" download>Download résumé <AppIcon name="download" /></a>
       </div>
       <ul class="hero__facts" aria-label="Career highlights">
         <li><strong>2025—Now</strong><span>Product design in fintech</span></li>

@@ -43,7 +43,7 @@ onBeforeUnmount(() => {
   <header ref="header" class="site-header" id="site-header">
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Medisa Hamzeh, home">
-        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__mark" aria-hidden="true">MH</span>
         <span class="brand__text">Medisa Hamzeh<small>Product Designer</small></span>
       </a>
 

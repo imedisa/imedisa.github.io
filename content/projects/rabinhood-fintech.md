@@ -2,8 +2,8 @@
 title: Rabinhood Fintech Platform
 kicker: Fintech product design
 summary: Simplifying complex financial interactions through clearer flows, a scalable UI system, and close design-to-engineering collaboration.
-cover: ""
-link: ""
+cover: /assets/img/HERO.png
+link: /assets/pdf/rabinhood%20case%20study.pdf
 publishedAt: "2026-12-11T12:00:00.000Z"
 tags:
   - Product design

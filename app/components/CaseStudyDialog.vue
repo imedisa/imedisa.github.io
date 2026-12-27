@@ -75,7 +75,7 @@ function onClose() {
         target="_blank"
         rel="noreferrer"
       >
-        View project <AppIcon name="link-external" />
+        {{ isPdfLink(projectLink) ? 'View case study PDF' : 'View project' }} <AppIcon name="link-external" />
       </a>
     </div>
   </dialog>
